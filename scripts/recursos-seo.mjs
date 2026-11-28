@@ -47,7 +47,7 @@ export async function generarRecursosSEO(root) {
   const output = join(root, "public");
   await mkdir(output, { recursive: true });
   const icono = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${fondo}"/><rect x="22" y="22" width="468" height="468" rx="96" fill="none" stroke="${acento}" stroke-width="12"/><text x="256" y="363" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="310" fill="${acento}">${xml([...negocio.logoTexto][0])}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${acento}"/><path d="M92 116h94l70 200 70-200h94L294 404h-76Z" fill="${fondo}"/><path d="m335 74-29 45h44l29-45Z" fill="${fondo}"/></svg>`,
   );
   await writeFile(join(output, "favicon.svg"), icono);
   await sharp(icono)

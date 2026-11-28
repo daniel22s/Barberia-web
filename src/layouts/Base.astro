@@ -19,9 +19,13 @@ interface Props {
 }
 const { titulo, noindex = false } = Astro.props;
 const datos = negocio.data;
+const marcaPestana = `${datos.logoTexto} ${datos.logoSubtexto}`
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .toLocaleUpperCase("es");
 const title = titulo
-  ? `${titulo} | ${datos.nombre}`
-  : `Barbería y peluquería unisex en ${datos.distrito}, ${datos.provincia} | ${datos.nombre}`;
+  ? `${marcaPestana} | ${titulo}`
+  : `${marcaPestana} | Barbería y peluquería unisex en ${datos.distrito}, ${datos.provincia}`;
 const descripcion = metaDescripcion(
   `${datos.descripcion} En ${datos.distrito}, ${datos.provincia}.`,
 );
@@ -51,8 +55,8 @@ const salon = inicio
     <meta name="theme-color" content="#0B0B0B" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     {canonical && !noindex && <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     {Astro.site && <link rel="sitemap" href="/sitemap-index.xml" />}
     <meta property="og:type" content="website" />
