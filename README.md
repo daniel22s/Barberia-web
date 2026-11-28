@@ -57,3 +57,5 @@ Los tokens están en `src/styles/tema.css`. La paleta activa es `microcemento`
 (gris cálido y grafito, acento salvia `#435346`); cambiar el import de paleta cambia todos
 los tokens de color. Anton y Manrope se sirven localmente con
 `font-display: swap`.
+
+Sitio público definitivo: https://vektrahairstudio.com/ (Cloudflare Workers, cuenta del cliente). Registro de publicación y pendientes: `docs/tasks/TASK-008-publicacion.md`.

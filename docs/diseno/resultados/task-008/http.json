@@ -1,0 +1,22 @@
+{
+  "https://vektrahairstudio.com/": {
+    "exit": 0,
+    "headers": "HTTP/2 200 \ndate: Sat, 28 Nov 2026 20:17:01 GMT\ncontent-type: text/html\ncf-cache-status: HIT\ncache-control: public, max-age=0, must-revalidate\netag: \"8bf0026903f82b0cef557588df55979a\"\ncontent-security-policy: default-src 'self'; script-src 'self' 'sha256-u2Qv1hKjF1CMy9m3wjsQVNEt74AeNo2KRIG+zyp+QsY=' 'sha256-LrXIFENl/HL6+oH/UOgSoyTJwqwmWc/MUhChF+dexpI=' 'sha256-VU39EaHQK2xrz6dkW1rw9ZCrIgC4/S/nGAakXkmBmwE=' 'sha256-wfiZNYGaad40YkNyf2ytFk4G2fNCheu32JBsplIVMa8=' 'sha256-BneAFNqGSBybhXqm59P5/a9UQa5pgfVjlW2C6GBbwKY=' 'sha256-ZUSSv5clSSzVD0vI+4fe/58JroamHy2p++SXSqWZqcs=' 'sha256-/bI67BriPCQmWImEZV7RjX0pZPewpI5BU8D4bG5RueQ=' 'sha256-MIcUeRX6IhdoKhZwt4hqV9ZufeRZ0KNpkS80/IYNZ5M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'\npermissions-policy: camera=(), microphone=(), geolocation=()\nreferrer-policy: strict-origin-when-cross-origin\nx-content-type-options: nosniff\nx-frame-options: DENY\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1bxDNzmpBmSRDCp5MCNNAVC5%2BywmmyJidu0cZn8RJMafcgIHu9Gy6evgI4RSlt7j%2BVGbqV7PzHQxRjeihyEHF9V3W9ZwOyhz6o%2B1nFISWRqsV9%2BEe2P0m1Z8NPzbgTXLfpDRW1xl4w%3D%3D\"}]}\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nserver: cloudflare\ncf-ray: a61c0dbfcc8a37ab-GIG\nalt-svc: h3=\":443\"; ma=86400\n\n",
+    "error": ""
+  },
+  "http://vektrahairstudio.com/": {
+    "exit": 0,
+    "headers": "HTTP/1.1 301 Moved Permanently\nDate: Sat, 28 Nov 2026 20:17:01 GMT\nContent-Type: text/html; charset=UTF-8\nConnection: keep-alive\nLocation: https://vektrahairstudio.com/\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=W%2FN%2F9Uh1C3bm%2Bh6xncHY7UBAmoFMCJRhGUunC5ZtlQENQEFPFQw1Au3msqiImxkLIdWq20nrVPfJ%2FolKmrTOwQARFtqFeTp%2Fp4CvP9A5T4b9mOINMCDEHzleswPHDWkZZ5MdMQBtAQ%3D%3D\"}]}\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nServer: cloudflare\nCF-RAY: a61c0dc2fc817a6f-GIG\nalt-svc: h3=\":443\"; ma=86400\n\n",
+    "error": ""
+  },
+  "https://www.vektrahairstudio.com/prueba?origen=qa": {
+    "exit": 0,
+    "headers": "HTTP/2 301 \ndate: Sat, 28 Nov 2026 20:17:03 GMT\ncontent-type: text/html; charset=UTF-8\nlocation: https://vektrahairstudio.com/prueba?origen=qa\nreport-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Fj6FC9mXSPmTN2q2f7Rlpy5cbjUcchp5x4Tc93NRVF8Ji6l8OmKJG8DoEsYSFrewL8SJCHIQg6ew0Bn6DwvpvL2k3mViAKPMdiCseQztQeB1yrUZkK0gYo2lq%2Bft97aGx7cTRg2a1lySM00%3D\"}]}\nnel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nserver: cloudflare\ncf-ray: a61c0dccc8ea6d74-GIG\n\n",
+    "error": ""
+  },
+  "http://www.vektrahairstudio.com/": {
+    "exit": 0,
+    "headers": "HTTP/1.1 301 Moved Permanently\nDate: Sat, 28 Nov 2026 20:17:04 GMT\nContent-Type: text/html; charset=UTF-8\nConnection: keep-alive\nLocation: https://vektrahairstudio.com/\nReport-To: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=8wC%2BQWe5GgtBWzzfA%2FWH1kk3ZeP2CD4Bn97UosehaWDiXTX%2Fn1M10J3a%2B%2BXldfLPTsXZKyFgulREx2N8MGMOS2k0OYocx%2B7iU9OKJ1J2xThbd1YyyMukc20whidPY%2BtRA94QRPM8LCDAcIM%3D\"}]}\nNel: {\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}\nServer: cloudflare\nCF-RAY: a61c0dd14a3f37ab-GIG\n\n",
+    "error": ""
+  }
+}

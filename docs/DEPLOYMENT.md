@@ -164,3 +164,6 @@ de extremo a extremo.
 
 ## Hosting actual y cierre de contenido — 2026-11-26
 El proyecto existente está conectado a Cloudflare Workers Static Assets, no a un proyecto Pages. `wrangler.jsonc` sirve `dist`, usa `404-page` y permite previews de ramas. `npm run build` valida contenido y genera las firmas CSP exactas de los scripts inline en `dist/_headers`. No editar manualmente ese archivo generado. URL actual: https://barberia-web.cruzdani543.workers.dev/ . Cambiar `negocio.dominio` al conectar un dominio propio y repetir canonical, sitemap y redirecciones. No declarar realizadas las pruebas del CMS conectado ni el alta de Search Console hasta ejecutarlas.
+
+## Dominio definitivo — 2026-11-28
+Sitio público: https://vektrahairstudio.com/ . Worker `barberia-web` en la cuenta del cliente Jassmar24, conectado al repositorio existente y a `main`. Node 22.23.4, build `npm run build`, deploy `npx wrangler deploy`. Variable de compilación `SITE_URL=https://vektrahairstudio.com` para canonical, Open Graph, robots y sitemap. Raíz y www conectados en Dominios. «Usar siempre HTTPS» activo y regla 301 de www al dominio raíz con ruta/query conservadas. Para futuras compilaciones conservar SITE_URL. Resultados y pendientes en TASK-008. No se ha borrado el Worker provisional de la cuenta del desarrollador.

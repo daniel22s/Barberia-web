@@ -39,4 +39,14 @@ Comprobación de los criterios con fecha y capturas; `curl -I` de las redireccio
 `docs/DEPLOYMENT.md`, `README.md` (URL publicada), `CLAUDE.md` (estado).
 
 ## Resultados reales y pendientes
-_(Codex y desarrollador)_
+### 2026-11-28 — publicación solicitada directamente por el dueño
+
+- Publicada en https://vektrahairstudio.com/ dentro de la cuenta del cliente (Jassmar24), Worker `barberia-web`, repositorio `daniel22s/Barberia-web`, producción `main`. Se conserva Workers Static Assets ya existente, documentado desde TASK-013.
+- Conectados raíz y `www` desde Dominios del Worker. Activado «Usar siempre HTTPS» y regla 301 «Vektra: www a HTTPS sin www», patrón `*://www.vektrahairstudio.com/*`, destino `https://vektrahairstudio.com/${2}`, conservando query.
+- Configurada variable de **compilación** `SITE_URL=https://vektrahairstudio.com` y reintentada compilación desde el panel (#892c7cf9). Canonical, robots y sitemap públicos ya usan el dominio definitivo. Node 22.23.4 confirmado en registro de Cloudflare.
+- Rama local `web/task-008-publicacion`: actualizados `src/content/negocio.json`, README, DEPLOYMENT y CLAUDE para conservar la configuración definitiva y el registro; no se fusionó main. Producción usa main existente más SITE_URL.
+- `npm run check` con Node 22.23.4: tipos sin errores/avisos, lint correcto, compilación correcta y 44/44 pruebas. Advertencia de build: colección de reseñas vacía (sin reseñas inventadas).
+- `wrangler dev --port 4338` y Lighthouse móvil sobre compilación local: Performance 100, Accessibility 100, Best Practices 100, SEO 100. Resumen en `docs/diseno/resultados/task-008/`.
+- Revisión de web pública a 375 y 1280 px; portada y servicios visibles, capturas guardadas. Sin prueba en dispositivo Android físico.
+- `curl -I`: HTTPS raíz 200; HTTP raíz 301 a HTTPS; www HTTP/HTTPS 301 al dominio principal. La prueba HTTPS www con `/prueba?origen=qa` conserva ruta y consulta. DNS de www confirmado en 1.1.1.1; inicialmente el resolvedor local conservaba respuesta negativa, después resolvió normalmente. 404 pública devuelve 404. Cabeceras y resultados en `http.json`.
+- Pendientes del cierre completo de TASK-008: Search Console/Bing y envío del sitemap, Web Analytics, evaluación externa de securityheaders.com, prueba externa de Google, CMS desde celular, aprobación final del cliente y actualización de sus perfiles sociales. No se declaran realizados. El despliegue y dominio sí quedaron operativos.
