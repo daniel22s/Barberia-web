@@ -8,8 +8,9 @@
     "descripcion": "Corte de cabello, lavado y styling.",
     "destacado": false,
     "orden": 0,
-    "imagen": "../assets/galeria/servicio-vektra-basic.webp",
-    "imagenAlt": "Corte clásico con acabado definido"
+    "imagen": "../assets/galeria/video-vektra-basic.webp",
+    "imagenAlt": "Perfil de un corte con degradado y textura arriba",
+    "video": "vektra-basic.mp4"
   },
   {
     "id": "vektra-experience",
@@ -20,8 +21,9 @@
     "descripcion": "Corte de cabello, asesoramiento personalizado, parche nasal, desinflamante de ojeras, lavado de cabello y styling.",
     "destacado": false,
     "orden": 1,
-    "imagen": "../assets/galeria/servicio-vektra-experience.webp",
-    "imagenAlt": "Asesoramiento de corte frente al espejo"
+    "imagen": "../assets/galeria/video-vektra-experience.webp",
+    "imagenAlt": "Corte con degradado y parches para el contorno de ojos",
+    "video": "vektra-experience.mp4"
   },
   {
     "id": "vektra-face-care",
@@ -44,8 +46,9 @@
     "descripcion": "Ondulación o semiondulación, según diagnóstico.",
     "destacado": false,
     "orden": 3,
-    "imagen": "../assets/galeria/servicio-ondulacion.webp",
-    "imagenAlt": "Cabello con rizos definidos"
+    "imagen": "../assets/galeria/video-ondulacion.webp",
+    "imagenAlt": "Cabello ondulado con degradado lateral",
+    "video": "ondulacion.mp4"
   },
   {
     "id": "alisado",
@@ -56,8 +59,9 @@
     "descripcion": "Según diagnóstico.",
     "destacado": false,
     "orden": 4,
-    "imagen": "../assets/galeria/servicio-alisado.webp",
-    "imagenAlt": "Cabello oscuro liso"
+    "imagen": "../assets/galeria/video-alisado.webp",
+    "imagenAlt": "Cabello alisado y peinado con degradado lateral",
+    "video": "alisado.mp4"
   },
   {
     "id": "face-care",

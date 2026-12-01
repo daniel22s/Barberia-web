@@ -75,6 +75,10 @@ const servicios = defineCollection({
       descripcion: z.string().trim(),
       imagen: image(),
       imagenAlt: texto,
+      video: z
+        .string()
+        .regex(/^[a-z0-9-]+\.mp4$/)
+        .optional(),
       destacado: z.boolean(),
       orden: z.number().int().nonnegative(),
     }),
