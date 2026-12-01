@@ -130,6 +130,12 @@
   }
 }
 
+/* Al detener el movimiento, los contenidos pendientes siguen visibles. */
+html.con-aparicion:has(#pausar-animaciones:checked) .aparecer {
+  animation: none !important;
+  opacity: 1;
+}
+
 /* Control nativo: funciona también sin JavaScript y no cambia el diseño. */
 html:has(#pausar-animaciones:checked) *,
 html:has(#pausar-animaciones:checked) *::before,

@@ -36,3 +36,8 @@ Los videos entregados por el dueño se muestran en las tarjetas de VÉKTRA BASIC
 - Se compactó la portada con metraje propio y sin textos incrustados (de 1,8 MB a 306 KB). Portada y resultados comparten un control de reproducción. Los clips de resultados se descargan al reproducirlos. La tarjeta de alisado usa una referencia y el clip se identifica como acabado en cabello corto.
 - Pasaron tipos, lint, compilación y 44 pruebas. Chromium verificó a 320, 375 y 1280 px los textos, nueve tarjetas, reproducción, selección acumulativa y borrador interceptado de WhatsApp. Se verificó el dominio canónico.
 - Lighthouse móvil local: rendimiento 85, accesibilidad 100, buenas prácticas 100 y SEO 100.
+
+### Ajuste de portada, franja y Ondulación
+
+- Se restauraron el video y el fotograma anteriores de la portada. La franja vuelve a moverse, con bordes suavizados, botón de pausa y alternativa estática con movimiento reducido. Al pausar la franja, el contenido sigue visible.
+- La tarjeta de Ondulación usa un encuadre más alto centrado en los rizos. Pasaron tipos, lint, compilación y pruebas, y se verificaron reproducción, pausa y encuadre en Chromium móvil.
