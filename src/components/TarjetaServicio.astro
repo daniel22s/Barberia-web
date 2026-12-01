@@ -26,7 +26,7 @@ const { servicio, id } = Astro.props;
       formats={["avif", "webp"]}
       fallbackFormat="webp"
       width={640}
-      height={426}
+      height={servicio.imagenReal ? undefined : 426}
       loading="lazy"
     />
     <figcaption>
@@ -64,7 +64,7 @@ const { servicio, id } = Astro.props;
     border-radius: 12px;
   }
   .imagen-real figure :global(img) {
-    object-position: center 32%;
+    object-position: center 15%;
   }
   figcaption {
     margin-top: 0.5rem;
