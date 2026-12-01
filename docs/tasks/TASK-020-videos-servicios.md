@@ -9,3 +9,9 @@ Los videos entregados por el dueño se muestran en las tarjetas de VÉKTRA BASIC
 - Chromium a 375 y 1280 px verificó cuatro videos reproducibles, cinco imágenes, cero solicitudes iniciales de MP4 y ausencia de desbordamiento.
 - Lighthouse móvil local: rendimiento 98, accesibilidad 100, buenas prácticas 100 y SEO 100.
 - La integración a main queda pendiente de revisión del dueño.
+
+### Ajuste tras revisar la beta
+
+- Los videos ocupan todo el ancho de sus tarjetas y conservan la proporción original. Se reproducen en bucle y en silencio al entrar en pantalla, y se pausan al salir. El visitante puede pausar o reproducir manualmente. Con movimiento reducido se presenta el fotograma hasta que el visitante pulse reproducir.
+- Volvieron a pasar tipos, lint, compilación y pruebas. Chromium a 375 y 1280 px verificó el encuadre, el inicio automático y las pausas. También se probó reproducción manual con movimiento reducido.
+- Lighthouse móvil local en la última ejecución: rendimiento 84, accesibilidad 100, buenas prácticas 100 y SEO 100.
