@@ -59,9 +59,14 @@ const poster = video
       </video>
     )}
     {video && (
-      <button type="button" data-control-video hidden>
-        Reproducir
-      </button>
+      <>
+        <button type="button" data-control-video hidden>
+          Reproducir
+        </button>
+        <button type="button" class="sonido" data-sonido-portada hidden>
+          Activar sonido
+        </button>
+      </>
     )}
     {!video && (
       <div class="escultura" aria-hidden="true">
@@ -114,6 +119,26 @@ const poster = video
     "[data-video-presentacion]",
   );
   if (video) {
+    const sonido = document.querySelector<HTMLButtonElement>(
+      "[data-sonido-portada]",
+    );
+    if (sonido) {
+      const actualizarSonido = () => {
+        sonido.textContent = video.muted ? "Activar sonido" : "Silenciar";
+      };
+      sonido.addEventListener("click", () => {
+        video.muted = !video.muted;
+        if (!video.muted && video.paused) {
+          void video.play().catch(() => {
+            video.controls = true;
+          });
+        }
+        actualizarSonido();
+      });
+      video.addEventListener("volumechange", actualizarSonido);
+      actualizarSonido();
+      sonido.hidden = false;
+    }
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     let iniciado = false;
@@ -167,6 +192,25 @@ const poster = video
     grid-row: 1;
     position: relative;
     isolation: isolate;
+  }
+  .sonido:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    top: 0.65rem;
+    right: 0.65rem;
+    min-height: 44px;
+    padding-inline: 0.8rem;
+    border: 1px solid #ffffff99;
+    border-radius: 100vw;
+    background: #232522e8;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sonido:focus-visible {
+    outline-color: #fff;
+    outline-offset: -4px;
   }
   .medio::before {
     content: "";
