@@ -14,5 +14,37 @@
     "categoria": "ella",
     "publicacionUrl": "https://www.instagram.com/reel/DfPyn3nMhx5/",
     "publicacionEtiqueta": "Ver el trabajo en Instagram"
+  },
+  {
+    "id": "trabajo-vektra-basic",
+    "imagen": "../assets/galeria/video-vektra-basic.webp",
+    "alt": "Perfil de un corte con degradado y textura arriba",
+    "categoria": "el",
+    "video": "vektra-basic.mp4",
+    "titulo": "VÉKTRA BASIC"
+  },
+  {
+    "id": "trabajo-vektra-experience",
+    "imagen": "../assets/galeria/video-vektra-experience.webp",
+    "alt": "Corte con degradado y parches para el contorno de ojos",
+    "categoria": "el",
+    "video": "vektra-experience.mp4",
+    "titulo": "VÉKTRA EXPERIENCE"
+  },
+  {
+    "id": "trabajo-ondulacion",
+    "imagen": "../assets/galeria/video-ondulacion.webp",
+    "alt": "Cabello ondulado con degradado lateral",
+    "categoria": "el",
+    "video": "ondulacion.mp4",
+    "titulo": "Ondulación"
+  },
+  {
+    "id": "trabajo-alisado",
+    "imagen": "../assets/galeria/video-alisado.webp",
+    "alt": "Cabello alisado y peinado con degradado lateral",
+    "categoria": "el",
+    "video": "alisado.mp4",
+    "titulo": "Alisado"
   }
 ]

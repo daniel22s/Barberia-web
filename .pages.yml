@@ -76,10 +76,10 @@ content:
       - name: imagenAlt
         label: Descripción de la imagen
         component: textoObligatorio
-      - name: video
-        label: Video del servicio (opcional)
-        type: string
-        description: Nombre del MP4 en public/videos/servicios.
+      - name: imagenReal
+        label: Mostrar como trabajo real
+        type: boolean
+        default: false
       - name: destacado
         label: Destacado
         type: boolean
@@ -94,7 +94,7 @@ content:
           step: 1
 
   - name: galeria
-    label: Fotos y comparaciones
+    label: Fotos, videos y comparaciones
     type: file
     path: src/content/galeria.json
     format: json
@@ -125,6 +125,13 @@ content:
               label: Para ella
             - name: local
               label: Local
+      - name: video
+        label: Video del trabajo (opcional)
+        type: string
+        description: Nombre del MP4 en public/videos/servicios.
+      - name: titulo
+        label: Título del resultado (opcional)
+        type: string
       - name: publicacionUrl
         label: Enlace a la publicación original
         type: string

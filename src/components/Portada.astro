@@ -45,6 +45,8 @@ const poster = video
       <video
         data-video-presentacion
         controls
+        muted
+        loop
         width={576}
         height={1024}
         aria-label={`Presentación de ${negocio.nombre}`}
@@ -103,6 +105,44 @@ const poster = video
     </ul>
   </div>
 </section>
+<script>
+  const video = document.querySelector<HTMLVideoElement>(
+    "[data-video-presentacion]",
+  );
+  if (video) {
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let iniciado = false;
+
+    function actualizar() {
+      if (!visible || reducir.matches) {
+        video!.pause();
+      } else if (!iniciado) {
+        void video!
+          .play()
+          .then(() => {
+            iniciado = true;
+          })
+          .catch(() => {
+            // Si el navegador bloquea el inicio automático, quedan los controles.
+          });
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observador = new IntersectionObserver(
+        ([entrada]) => {
+          visible = entrada.isIntersecting;
+          actualizar();
+        },
+        { threshold: 0 },
+      );
+      observador.observe(video);
+    }
+    reducir.addEventListener("change", actualizar);
+  }
+</script>
+
 <style>
   section {
     overflow: clip;
@@ -327,6 +367,15 @@ const poster = video
     .medio video {
       aspect-ratio: 1.2;
       height: auto;
+    }
+    .medio:has(video) {
+      width: min(100%, calc(min(300px, 45svh) * 0.5625));
+    }
+    .medio:has(video) img {
+      aspect-ratio: 9 / 16;
+    }
+    .medio:has(video) video {
+      height: 100%;
     }
     .acciones {
       flex-direction: column;

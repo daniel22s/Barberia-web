@@ -1,5 +1,5 @@
 ---
-import { Image, Picture } from "astro:assets";
+import { getImage, Image, Picture } from "astro:assets";
 import { getCollection, getEntry } from "astro:content";
 import lista from "../content/galeria.json";
 import { ordenarComoArchivo } from "../lib/galeria";
@@ -20,58 +20,87 @@ const tiktok = /^https?:\/\//.test(negocio.redes.tiktok ?? "")
     Resultados reales
   </h2>
   <div class="mosaico">
-    {fotos.map(({ data }, indice) => (
-      <figure class="aparecer">
-        <div class="miniatura">
-          {data.imagen.format === "svg" ? (
-            <Image
-              src={data.imagen}
-              alt={
-                indice === 0
-                  ? altConDistrito(data.alt, negocio.distrito)
-                  : data.alt
+    {fotos.map(async ({ data }, indice) => {
+      if (data.video) {
+        const video = `${import.meta.env.BASE_URL}videos/servicios/${data.video}`;
+        const poster = await getImage({
+          src: data.imagen,
+          width: 480,
+          format: "webp",
+        });
+        return (
+          <figure class="aparecer resultado-video">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster={poster.src}
+              width={data.imagen.width}
+              height={data.imagen.height}
+              aria-label={
+                data.titulo ? `${data.titulo}. ${data.alt}` : data.alt
               }
-              loading="lazy"
-              decoding="async"
-            />
-          ) : (
-            <Picture
-              src={data.imagen}
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-              widths={[360, 640, 960, 1280].filter(
-                (ancho) => ancho <= data.imagen.width,
-              )}
-              sizes="(min-width: 1160px) 556px, (min-width: 640px) 48vw, 92vw"
-              width={Math.min(data.imagen.width, 1280)}
-              height={Math.round(
-                (data.imagen.height * Math.min(data.imagen.width, 1280)) /
-                  data.imagen.width,
-              )}
-              quality={55}
-              alt={
-                indice === 0
-                  ? altConDistrito(data.alt, negocio.distrito)
-                  : data.alt
-              }
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-        </div>
-        {data.publicacionUrl && (
-          <figcaption>
-            <a
-              href={data.publicacionUrl}
-              target="_blank"
-              rel="noopener noreferrer"
             >
-              {data.publicacionEtiqueta ?? "Ver publicación original"} ↗
-            </a>
-          </figcaption>
-        )}
-      </figure>
-    ))}
+              <source src={video} type="video/mp4" />
+              <a href={video}>Abrir video del trabajo</a>
+            </video>
+            {data.titulo && <figcaption>{data.titulo}</figcaption>}
+          </figure>
+        );
+      }
+      return (
+        <figure class="aparecer">
+          <div class="miniatura">
+            {data.imagen.format === "svg" ? (
+              <Image
+                src={data.imagen}
+                alt={
+                  indice === 0
+                    ? altConDistrito(data.alt, negocio.distrito)
+                    : data.alt
+                }
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <Picture
+                src={data.imagen}
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                widths={[360, 640, 960, 1280].filter(
+                  (ancho) => ancho <= data.imagen.width,
+                )}
+                sizes="(min-width: 1160px) 556px, (min-width: 640px) 48vw, 92vw"
+                width={Math.min(data.imagen.width, 1280)}
+                height={Math.round(
+                  (data.imagen.height * Math.min(data.imagen.width, 1280)) /
+                    data.imagen.width,
+                )}
+                quality={55}
+                alt={
+                  indice === 0
+                    ? altConDistrito(data.alt, negocio.distrito)
+                    : data.alt
+                }
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+          </div>
+          {data.publicacionUrl && (
+            <figcaption>
+              <a
+                href={data.publicacionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {data.publicacionEtiqueta ?? "Ver publicación original"} ↗
+              </a>
+            </figcaption>
+          )}
+        </figure>
+      );
+    })}
     <div class="tiktok">
       <span aria-hidden="true">↗</span>
       {tiktok ? (
@@ -121,6 +150,21 @@ const tiktok = /^https?:\/\//.test(negocio.redes.tiktok ?? "")
     background: var(--color-superficie);
     display: flex;
     flex-direction: column;
+  }
+  .resultado-video {
+    align-items: center;
+    padding-top: 1rem;
+  }
+  .resultado-video video {
+    display: block;
+    width: auto;
+    height: min(330px, 48svh);
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+  .resultado-video figcaption {
+    font-weight: 800;
   }
   .miniatura {
     position: relative;

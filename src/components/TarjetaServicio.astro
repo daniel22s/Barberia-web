@@ -1,19 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { enlaceWhatsApp } from "../lib/whatsapp";
-import { getImage, Picture } from "astro:assets";
+import { Picture } from "astro:assets";
 import { formatearPrecio } from "../lib/formato";
 interface Props {
   servicio: CollectionEntry<"servicios">["data"];
   numero: string;
 }
 const { servicio, numero } = Astro.props;
-const video =
-  servicio.video &&
-  `${import.meta.env.BASE_URL}videos/servicios/${servicio.video}`;
-const poster = video
-  ? (await getImage({ src: servicio.imagen, width: 480, format: "webp" })).src
-  : undefined;
 ---
 
 <article
@@ -21,44 +15,24 @@ const poster = video
     "tarjeta",
     "aparecer",
     "inclinar",
-    { destacado: servicio.destacado },
+    { destacado: servicio.destacado, "imagen-real": servicio.imagenReal },
   ]}
 >
-  <figure class:list={{ "figura-video": video }}>
-    {video ? (
-      <div class="visor" data-visor-servicio>
-        <video
-          controls
-          muted
-          loop
-          playsinline
-          preload="none"
-          poster={poster}
-          width={servicio.imagen.width}
-          height={servicio.imagen.height}
-          aria-label={`Video de ${servicio.nombre}. ${servicio.imagenAlt}`}
-        >
-          <source src={video} type="video/mp4" />
-          <a href={video}>Abrir video de {servicio.nombre}</a>
-        </video>
-        <button type="button" hidden data-servicio={servicio.nombre}>
-          Reproducir
-        </button>
-      </div>
-    ) : (
-      <Picture
-        src={servicio.imagen}
-        alt={servicio.imagenAlt}
-        widths={[360, 640, 960]}
-        sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw"
-        formats={["avif", "webp"]}
-        fallbackFormat="webp"
-        width={640}
-        height={426}
-        loading="lazy"
-      />
-    )}
-    <figcaption>{video ? "Trabajo real" : "Imagen de referencia"}</figcaption>
+  <figure>
+    <Picture
+      src={servicio.imagen}
+      alt={servicio.imagenAlt}
+      widths={[360, 640, 960]}
+      sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw"
+      formats={["avif", "webp"]}
+      fallbackFormat="webp"
+      width={640}
+      height={426}
+      loading="lazy"
+    />
+    <figcaption>
+      {servicio.imagenReal ? "Trabajo real" : "Imagen de referencia"}
+    </figcaption>
   </figure>
   {servicio.destacado && <span class="distintivo">El más pedido</span>}
   <div class="titulo">
@@ -80,67 +54,6 @@ const poster = video
     </a>
   </div>
 </article>
-<script>
-  const reducirMovimiento = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  );
-  if ("IntersectionObserver" in window) {
-    document
-      .querySelectorAll<HTMLElement>("[data-visor-servicio]")
-      .forEach((visor) => {
-        const video = visor.querySelector("video")!;
-        const boton = visor.querySelector("button")!;
-        let visible = false;
-        let pausaManual = false;
-
-        function actualizarBoton() {
-          const accion = video.paused ? "Reproducir" : "Pausar";
-          boton.textContent = accion;
-          boton.setAttribute(
-            "aria-label",
-            `${accion} video de ${boton.dataset.servicio}`,
-          );
-        }
-
-        function actualizarReproduccion() {
-          if (visible && !pausaManual && !reducirMovimiento.matches) {
-            void video.play().catch(actualizarBoton);
-          } else {
-            video.pause();
-          }
-        }
-
-        const observador = new IntersectionObserver(
-          ([entrada]) => {
-            visible =
-              entrada.isIntersecting && entrada.intersectionRatio >= 0.35;
-            if (!entrada.isIntersecting) video.pause();
-            else if (visible && !reducirMovimiento.matches)
-              actualizarReproduccion();
-          },
-          { threshold: [0, 0.35] },
-        );
-
-        boton.addEventListener("click", () => {
-          if (video.paused) {
-            pausaManual = false;
-            void video.play().catch(actualizarBoton);
-          } else {
-            pausaManual = true;
-            video.pause();
-          }
-        });
-        video.addEventListener("play", actualizarBoton);
-        video.addEventListener("pause", actualizarBoton);
-        reducirMovimiento.addEventListener("change", actualizarReproduccion);
-        actualizarBoton();
-        video.controls = false;
-        boton.hidden = false;
-        observador.observe(video);
-      });
-  }
-</script>
-
 <style>
   figure {
     margin: 0;
@@ -153,60 +66,8 @@ const poster = video
     object-fit: cover;
     border-radius: 12px;
   }
-  .figura-video {
-    margin: -1.5rem -1.5rem 0;
-  }
-  .figura-video figcaption {
-    margin-inline: 1.5rem;
-  }
-  .visor {
-    position: relative;
-    overflow: hidden;
-    border-radius: 23px 23px 0 0;
-    background: var(--color-superficie);
-  }
-  video {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .visor button {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    min-height: 44px;
-    padding-inline: 0.85rem;
-    border-radius: 2rem;
-    background: #232522e8;
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  @media (max-width: 639px) {
-    .figura-video {
-      margin: 0;
-    }
-    .figura-video figcaption {
-      margin-inline: 0;
-      text-align: center;
-    }
-    .visor {
-      width: fit-content;
-      max-width: 100%;
-      margin-inline: auto;
-      border-radius: 12px;
-    }
-    video {
-      width: auto;
-      max-width: 100%;
-      height: min(300px, 45svh);
-      object-fit: contain;
-    }
-  }
-  .visor button:focus-visible {
-    outline-color: white;
-    outline-offset: -4px;
+  .imagen-real figure :global(img) {
+    object-position: center 32%;
   }
   figcaption {
     margin-top: 0.5rem;

@@ -10,7 +10,7 @@
     "orden": 0,
     "imagen": "../assets/galeria/video-vektra-basic.webp",
     "imagenAlt": "Perfil de un corte con degradado y textura arriba",
-    "video": "vektra-basic.mp4"
+    "imagenReal": true
   },
   {
     "id": "vektra-experience",
@@ -23,7 +23,7 @@
     "orden": 1,
     "imagen": "../assets/galeria/video-vektra-experience.webp",
     "imagenAlt": "Corte con degradado y parches para el contorno de ojos",
-    "video": "vektra-experience.mp4"
+    "imagenReal": true
   },
   {
     "id": "vektra-face-care",
@@ -48,7 +48,7 @@
     "orden": 3,
     "imagen": "../assets/galeria/video-ondulacion.webp",
     "imagenAlt": "Cabello ondulado con degradado lateral",
-    "video": "ondulacion.mp4"
+    "imagenReal": true
   },
   {
     "id": "alisado",
@@ -61,7 +61,7 @@
     "orden": 4,
     "imagen": "../assets/galeria/video-alisado.webp",
     "imagenAlt": "Cabello alisado y peinado con degradado lateral",
-    "video": "alisado.mp4"
+    "imagenReal": true
   },
   {
     "id": "face-care",

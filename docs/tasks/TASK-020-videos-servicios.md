@@ -21,3 +21,10 @@ Los videos entregados por el dueño se muestran en las tarjetas de VÉKTRA BASIC
 - En pantallas de menos de 640 px, los videos quedan centrados a un máximo de 300 px de alto y 45 % de la altura visible. Conservan su encuadre original. Fuera de ese tamaño se mantiene el video a ancho de tarjeta.
 - Tipos, lint, compilación y pruebas correctos. Chromium verificó el tamaño y la proporción a 320, 375, 390 y 1280 px sin desbordamiento.
 - Lighthouse móvil local: rendimiento 100, accesibilidad 100, buenas prácticas 100 y SEO 100.
+
+### Fotogramas en servicios y clips en resultados
+
+- El catálogo utiliza un fotograma real para cada uno de los cuatro servicios. Los videos pasan a Resultados reales, junto a los dos trabajos previos. Cada clip se carga al reproducirlo.
+- La portada se inicia automáticamente en silencio, se pausa fuera de pantalla y respeta la preferencia de movimiento reducido. En celular conserva la proporción original y queda limitada a 300 px de alto.
+- Tipos, lint, compilación y pruebas correctos. Chromium a 375 y 1280 px verificó reproducción de portada, encuadre compacto, cuatro fotos reales en servicios, reproducción manual de los cuatro resultados y los enlaces previos.
+- Lighthouse móvil local: rendimiento 100, accesibilidad 100, buenas prácticas 100 y SEO 100.

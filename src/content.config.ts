@@ -75,10 +75,7 @@ const servicios = defineCollection({
       descripcion: z.string().trim(),
       imagen: image(),
       imagenAlt: texto,
-      video: z
-        .string()
-        .regex(/^[a-z0-9-]+\.mp4$/)
-        .optional(),
+      imagenReal: z.boolean().nullish(),
       destacado: z.boolean(),
       orden: z.number().int().nonnegative(),
     }),
@@ -90,6 +87,10 @@ const galeria = defineCollection({
     z.object({
       imagen: image(),
       alt: texto,
+      video: z
+        .union([z.literal(""), z.string().regex(/^[a-z0-9-]+\.mp4$/)])
+        .nullish(),
+      titulo: z.string().trim().nullish(),
       categoria: z.enum(["el", "ella", "local"]),
       publicacionUrl: z
         .url()
