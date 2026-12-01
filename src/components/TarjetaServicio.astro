@@ -183,6 +183,27 @@ const poster = video
     font-weight: 800;
     cursor: pointer;
   }
+  @media (max-width: 639px) {
+    .figura-video {
+      margin: 0;
+    }
+    .figura-video figcaption {
+      margin-inline: 0;
+      text-align: center;
+    }
+    .visor {
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+      border-radius: 12px;
+    }
+    video {
+      width: auto;
+      max-width: 100%;
+      height: min(300px, 45svh);
+      object-fit: contain;
+    }
+  }
   .visor button:focus-visible {
     outline-color: white;
     outline-offset: -4px;
