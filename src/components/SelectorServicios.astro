@@ -13,7 +13,9 @@ const enlaceGeneral = enlaceWhatsApp(negocio.whatsapp, negocio.mensajeWhatsapp);
 
 {servicios.length > 0 && (
   <section id="selector-servicios" aria-labelledby="titulo-selector">
-    <h2 id="titulo-selector">Solicita tu cita</h2>
+    <h2 id="titulo-selector" tabindex="-1">
+      Solicita tu cita
+    </h2>
     <form hidden data-selector data-numero={negocio.whatsapp}>
       <p class="instruccion">Elige uno o varios servicios.</p>
       <div class="grupos">
@@ -24,16 +26,25 @@ const enlaceGeneral = enlaceWhatsApp(negocio.whatsapp, negocio.mensajeWhatsapp);
               <fieldset>
                 <legend>{titulo}</legend>
                 <div class="opciones">
-                  {opciones.map(({ data }) => (
+                  {opciones.map(({ id, data }) => (
                     <label class="opcion">
                       <input
                         type="checkbox"
                         name="servicio"
                         value={data.nombre}
+                        data-servicio-id={id}
                         data-precio={data.precio}
                         data-desde={String(data.precioDesde)}
                       />
-                      <span>{data.nombre}</span>
+                      <span>
+                        {data.nombre}
+                        {id === "vektra-face-care" && (
+                          <small>Corte + limpieza facial</small>
+                        )}
+                        {id === "face-care" && (
+                          <small>Solo limpieza facial</small>
+                        )}
+                      </span>
                       <span class="precio">
                         {formatearPrecio(data.precio, data.precioDesde)}
                       </span>
@@ -127,6 +138,13 @@ const enlaceGeneral = enlaceWhatsApp(negocio.whatsapp, negocio.mensajeWhatsapp);
       );
     }
 
+    function precioServicio(servicio: HTMLInputElement) {
+      return formatearPrecio(
+        Number(servicio.dataset.precio),
+        servicio.dataset.desde === "true",
+      );
+    }
+
     function actualizarSeleccion() {
       const servicios = seleccionados();
       const centimos = servicios.reduce(
@@ -147,7 +165,7 @@ const enlaceGeneral = enlaceWhatsApp(negocio.whatsapp, negocio.mensajeWhatsapp);
       lista.replaceChildren(
         ...servicios.map((servicio) => {
           const item = document.createElement("li");
-          item.textContent = servicio.value;
+          item.textContent = `${servicio.value} · ${precioServicio(servicio)}`;
           return item;
         }),
       );
@@ -170,8 +188,12 @@ const enlaceGeneral = enlaceWhatsApp(negocio.whatsapp, negocio.mensajeWhatsapp);
 
       const mensaje = [
         "Hola, quisiera solicitar una cita para:",
-        ...servicios.map((servicio) => `• ${servicio.value}`),
+        ...servicios.map(
+          (servicio) => `• ${servicio.value} (${precioServicio(servicio)})`,
+        ),
         `Total estimado: ${total.value}`,
+        servicios.some((servicio) => servicio.dataset.desde === "true") &&
+          "Los precios desde se confirman tras el diagnóstico.",
         dia.valueAsDate &&
           `Día preferido: ${formatoDia.format(dia.valueAsDate)}`,
         turno.value && `Turno preferido: ${turno.value}`,
@@ -185,6 +207,35 @@ const enlaceGeneral = enlaceWhatsApp(negocio.whatsapp, negocio.mensajeWhatsapp);
       );
     });
 
+    for (const enlace of document.querySelectorAll<HTMLAnchorElement>(
+      "[data-pedir-servicio]",
+    )) {
+      enlace.addEventListener("click", (evento) => {
+        if (
+          evento.metaKey ||
+          evento.ctrlKey ||
+          evento.shiftKey ||
+          evento.altKey
+        )
+          return;
+        const opcion = Array.from(
+          formulario.querySelectorAll<HTMLInputElement>("[data-servicio-id]"),
+        ).find(
+          (campo) => campo.dataset.servicioId === enlace.dataset.pedirServicio,
+        );
+        if (!opcion) return;
+        evento.preventDefault();
+        opcion.checked = true;
+        actualizarSeleccion();
+        const titulo = document.getElementById("titulo-selector")!;
+        titulo.focus({ preventScroll: true });
+        titulo.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        });
+      });
+    }
     actualizarDiaMinimo();
     actualizarSeleccion();
     window.addEventListener("pageshow", actualizarSeleccion);
@@ -332,6 +383,14 @@ const enlaceGeneral = enlaceWhatsApp(negocio.whatsapp, negocio.mensajeWhatsapp);
   }
   .etiqueta-total {
     font-size: 0.8rem;
+    color: var(--color-apagado);
+  }
+  h2 {
+    scroll-margin-top: 5rem;
+  }
+  .opcion small {
+    display: block;
+    font-size: 0.75rem;
     color: var(--color-apagado);
   }
   output {

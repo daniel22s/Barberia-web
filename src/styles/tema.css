@@ -50,3 +50,23 @@
     outline-offset: 4px;
   }
 }
+
+[data-control-video]:not([hidden]) {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0.65rem 0.65rem auto;
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  border: 1px solid #ffffff99;
+  border-radius: 100vw;
+  background: #232522e8;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+[data-control-video]:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}

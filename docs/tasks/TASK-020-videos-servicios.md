@@ -28,3 +28,11 @@ Los videos entregados por el dueño se muestran en las tarjetas de VÉKTRA BASIC
 - La portada se inicia automáticamente en silencio, se pausa fuera de pantalla y respeta la preferencia de movimiento reducido. En celular conserva la proporción original y queda limitada a 300 px de alto.
 - Tipos, lint, compilación y pruebas correctos. Chromium a 375 y 1280 px verificó reproducción de portada, encuadre compacto, cuatro fotos reales en servicios, reproducción manual de los cuatro resultados y los enlaces previos.
 - Lighthouse móvil local: rendimiento 100, accesibilidad 100, buenas prácticas 100 y SEO 100.
+
+### Revisión mobile-first del catálogo y las citas
+
+- La franja muestra nombres completos en filas adaptables. Se ajustaron precios, separación de pasos y resultados, y el bloque de ubicación. Se retiró el enlace flotante de WhatsApp. La portada, la ubicación y el cierre conservan accesos en el flujo de la página.
+- Las tarjetas marcan el servicio por su identificador en el selector. El borrador incluye los precios individuales, el total mínimo cuando corresponde y las preferencias elegidas. Los textos distinguen el tratamiento facial solo del paquete con corte.
+- Se compactó la portada con metraje propio y sin textos incrustados (de 1,8 MB a 306 KB). Portada y resultados comparten un control de reproducción. Los clips de resultados se descargan al reproducirlos. La tarjeta de alisado usa una referencia y el clip se identifica como acabado en cabello corto.
+- Pasaron tipos, lint, compilación y 44 pruebas. Chromium verificó a 320, 375 y 1280 px los textos, nueve tarjetas, reproducción, selección acumulativa y borrador interceptado de WhatsApp. Se verificó el dominio canónico.
+- Lighthouse móvil local: rendimiento 85, accesibilidad 100, buenas prácticas 100 y SEO 100.

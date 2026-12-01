@@ -18,7 +18,7 @@
     "nombre": "VÉKTRA EXPERIENCE",
     "precio": 40,
     "precioDesde": false,
-    "descripcion": "Corte de cabello, asesoramiento personalizado, parche nasal, desinflamante de ojeras, lavado de cabello y styling.",
+    "descripcion": "Corte con asesoramiento, lavado y peinado. Incluye parche nasal y parches para el contorno de ojos.",
     "destacado": false,
     "orden": 1,
     "imagen": "../assets/galeria/video-vektra-experience.webp",
@@ -31,11 +31,11 @@
     "nombre": "VÉKTRA FACE CARE",
     "precio": 65,
     "precioDesde": false,
-    "descripcion": "Corte de cabello y limpieza facial profunda con exfoliación, vaporizador, toalla caliente y mascarilla hidratante.",
+    "descripcion": "Corte de cabello + limpieza facial profunda con exfoliación, vaporizador, toalla caliente y mascarilla hidratante.",
     "destacado": false,
     "orden": 2,
-    "imagen": "../assets/galeria/servicio-vektra-face-care.webp",
-    "imagenAlt": "Tratamiento facial combinado con corte"
+    "imagen": "../assets/galeria/servicio-face-care.webp",
+    "imagenAlt": "Toalla caliente durante una limpieza facial de referencia"
   },
   {
     "id": "ondulacion",
@@ -56,12 +56,11 @@
     "nombre": "Alisado",
     "precio": 90,
     "precioDesde": true,
-    "descripcion": "Según diagnóstico.",
+    "descripcion": "Alisado de cabello. El precio se confirma según diagnóstico.",
     "destacado": false,
     "orden": 4,
-    "imagen": "../assets/galeria/video-alisado.webp",
-    "imagenAlt": "Cabello alisado y peinado con degradado lateral",
-    "imagenReal": true
+    "imagen": "../assets/galeria/servicio-alisado.webp",
+    "imagenAlt": "Cabello largo liso como referencia de acabado"
   },
   {
     "id": "face-care",
@@ -69,7 +68,7 @@
     "nombre": "Face Care",
     "precio": 40,
     "precioDesde": false,
-    "descripcion": "Limpieza facial profunda con exfoliación, vaporizador, toalla caliente y mascarilla hidratante.",
+    "descripcion": "Solo limpieza facial profunda. Incluye exfoliación, vaporizador, toalla caliente y mascarilla hidratante.",
     "destacado": false,
     "orden": 5,
     "imagen": "../assets/galeria/servicio-face-care.webp",

@@ -81,3 +81,32 @@ for (const tarjeta of document.querySelectorAll<HTMLElement>(".inclinar")) {
   movimientoReducido.addEventListener("change", limpiar);
   punteroFino.addEventListener("change", limpiar);
 }
+
+for (const visor of document.querySelectorAll<HTMLElement>(
+  "[data-reproductor]",
+)) {
+  const video = visor.querySelector("video");
+  const boton = visor.querySelector<HTMLButtonElement>("[data-control-video]");
+  if (!video || !boton) continue;
+  const actualizar = () => {
+    const accion = video.paused ? "Reproducir" : "Pausar";
+    boton.textContent = accion;
+    boton.setAttribute(
+      "aria-label",
+      `${accion} video: ${visor.dataset.reproductor}`,
+    );
+  };
+  video.controls = false;
+  boton.hidden = false;
+  actualizar();
+  video.addEventListener("play", actualizar);
+  video.addEventListener("pause", actualizar);
+  boton.addEventListener("click", () => {
+    if (video.paused) {
+      void video.play().catch(() => {
+        video.controls = true;
+        boton.hidden = true;
+      });
+    } else video.pause();
+  });
+}

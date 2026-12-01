@@ -1,7 +1,5 @@
 ---
 import { getEntry } from "astro:content";
-import { Image } from "astro:assets";
-import mapa from "../assets/mapa.webp";
 import { enlaceWhatsApp } from "../lib/whatsapp";
 import { obtenerHorario } from "../lib/horario";
 const negocio = (await getEntry("negocio", "principal"))!.data;
@@ -58,37 +56,6 @@ const mapsUrl = /^https?:\/\//.test(negocio.mapsUrl)
       </a>
     </div>
   </div>
-  <figure class="aparecer">
-    {mapsUrl ? (
-      <a class="mapa" href={mapsUrl} target="_blank" rel="noopener noreferrer">
-        <Image
-          src={mapa}
-          format="webp"
-          alt={negocio.mapaAlt ?? `Ubicación de ${negocio.nombre}`}
-          width={mapa.width}
-          height={mapa.height}
-          loading="lazy"
-          decoding="async"
-        />
-        <span>Ver en Google Maps ↗</span>
-      </a>
-    ) : (
-      <div class="mapa">
-        <Image
-          src={mapa}
-          format="webp"
-          alt={negocio.mapaAlt ?? `Ubicación de ${negocio.nombre}`}
-          width={mapa.width}
-          height={mapa.height}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    )}
-    <figcaption>
-      {negocio.direccion} · {negocio.referencia}
-    </figcaption>
-  </figure>
 </section>
 <script>
   import { diaActualEnLima } from "../lib/horario";
@@ -114,7 +81,7 @@ const mapsUrl = /^https?:\/\//.test(negocio.mapsUrl)
     margin: auto;
     padding: 3rem 1rem;
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
   .datos {
@@ -196,47 +163,5 @@ const mapsUrl = /^https?:\/\//.test(negocio.mapsUrl)
     background: var(--color-acento);
     border-color: var(--color-acento);
     color: var(--color-sobre-acento);
-  }
-  figure {
-    min-width: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: var(--color-superficie);
-    border: 1px solid var(--color-linea);
-    border-radius: 32px;
-    overflow: hidden;
-  }
-  .mapa {
-    position: relative;
-    display: block;
-  }
-  .mapa img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .mapa span {
-    position: absolute;
-    bottom: 1rem;
-    left: 1rem;
-    right: 1rem;
-    padding: 1rem;
-    text-align: center;
-    background: var(--color-acento);
-    color: var(--color-sobre-acento);
-    border-radius: var(--radio-boton, 16px);
-    font-weight: 800;
-  }
-  figcaption {
-    text-align: center;
-    padding: 1rem;
-    font-size: 0.85rem;
-  }
-  @media (max-width: 767px) {
-    section {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>

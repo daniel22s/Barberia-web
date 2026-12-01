@@ -1,11 +1,10 @@
 ---
-import { getCollection, getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import { gruposServicios } from "../lib/grupos-servicios";
 import TarjetaServicio from "./TarjetaServicio.astro";
 const servicios = (await getCollection("servicios")).sort(
   (a, b) => a.data.orden - b.data.orden || a.id.localeCompare(b.id),
 );
-const negocio = (await getEntry("negocio", "principal"))!.data;
 if (servicios.filter(({ data }) => data.destacado).length > 1)
   console.warn(
     "[Servicios] Hay más de un servicio destacado; se resaltarán todos.",
@@ -24,8 +23,8 @@ if (servicios.filter(({ data }) => data.destacado).length > 1)
         <div class="grupo">
           <h3>{grupo.titulo}</h3>
           <div class="cuadricula">
-            {items.map(({ data }) => (
-              <TarjetaServicio servicio={data} numero={negocio.whatsapp} />
+            {items.map(({ id, data }) => (
+              <TarjetaServicio servicio={data} id={id} />
             ))}
           </div>
         </div>

@@ -28,7 +28,7 @@ const poster = video
 ---
 
 <section id="inicio" aria-labelledby="titular">
-  <div class="medio">
+  <div class="medio" data-reproductor={video ? negocio.nombre : undefined}>
     <Image
       src={foto}
       alt={
@@ -47,8 +47,8 @@ const poster = video
         controls
         muted
         loop
-        width={576}
-        height={1024}
+        width={432}
+        height={768}
         aria-label={`Presentación de ${negocio.nombre}`}
         playsinline
         preload="none"
@@ -57,6 +57,11 @@ const poster = video
         <source src={video} type="video/mp4" />
         Tu navegador no puede reproducir este video.
       </video>
+    )}
+    {video && (
+      <button type="button" data-control-video hidden>
+        Reproducir
+      </button>
     )}
     {!video && (
       <div class="escultura" aria-hidden="true">
@@ -67,7 +72,6 @@ const poster = video
         <div class="base-poste"></div>
       </div>
     )}
-    <span class="sello">Nuevo look</span>
   </div>
   <div class="texto">
     <p class="etiqueta">
@@ -292,20 +296,6 @@ const poster = video
       transform: translateY(83px);
     }
   }
-  .sello {
-    position: absolute;
-    z-index: 1;
-    box-shadow: 0 8px 24px #0005;
-    right: 1rem;
-    top: 1rem;
-    padding: 0.6rem 1rem;
-    border-radius: var(--radio-boton, 16px);
-    background: var(--color-acento);
-    color: var(--color-sobre-acento);
-    font-family: var(--font-titulo);
-    text-transform: uppercase;
-    transform: rotate(5deg);
-  }
   .etiqueta {
     color: var(--color-suave);
     font-size: 0.85rem;
@@ -379,11 +369,6 @@ const poster = video
     }
     .acciones {
       flex-direction: column;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .medio video {
-      display: none;
     }
   }
 </style>

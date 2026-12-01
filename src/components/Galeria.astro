@@ -30,20 +30,25 @@ const tiktok = /^https?:\/\//.test(negocio.redes.tiktok ?? "")
         });
         return (
           <figure class="aparecer resultado-video">
-            <video
-              controls
-              playsinline
-              preload="none"
-              poster={poster.src}
-              width={data.imagen.width}
-              height={data.imagen.height}
-              aria-label={
-                data.titulo ? `${data.titulo}. ${data.alt}` : data.alt
-              }
-            >
-              <source src={video} type="video/mp4" />
-              <a href={video}>Abrir video del trabajo</a>
-            </video>
+            <div class="visor" data-reproductor={data.titulo || data.alt}>
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster={poster.src}
+                width={data.imagen.width}
+                height={data.imagen.height}
+                aria-label={
+                  data.titulo ? `${data.titulo}. ${data.alt}` : data.alt
+                }
+              >
+                <source src={video} type="video/mp4" />
+                <a href={video}>Abrir video del trabajo</a>
+              </video>
+              <button type="button" data-control-video hidden>
+                Reproducir
+              </button>
+            </div>
             {data.titulo && <figcaption>{data.titulo}</figcaption>}
           </figure>
         );
@@ -120,7 +125,7 @@ const tiktok = /^https?:\/\//.test(negocio.redes.tiktok ?? "")
 <style>
   section {
     max-width: 1160px;
-    padding: 4rem 1rem;
+    padding: clamp(2rem, 5vw, 4rem) 1rem;
     margin: auto;
   }
   .etiqueta {
@@ -154,6 +159,9 @@ const tiktok = /^https?:\/\//.test(negocio.redes.tiktok ?? "")
   .resultado-video {
     align-items: center;
     padding-top: 1rem;
+  }
+  .visor {
+    position: relative;
   }
   .resultado-video video {
     display: block;

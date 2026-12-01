@@ -1,13 +1,12 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { enlaceWhatsApp } from "../lib/whatsapp";
 import { Picture } from "astro:assets";
 import { formatearPrecio } from "../lib/formato";
 interface Props {
   servicio: CollectionEntry<"servicios">["data"];
-  numero: string;
+  id: string;
 }
-const { servicio, numero } = Astro.props;
+const { servicio, id } = Astro.props;
 ---
 
 <article
@@ -44,10 +43,8 @@ const { servicio, numero } = Astro.props;
   {servicio.descripcion && <p class="descripcion">{servicio.descripcion}</p>}
   <div class="pie">
     <a
-      href={enlaceWhatsApp(
-        numero,
-        `Hola, vi su web y quiero reservar: ${servicio.nombre}`,
-      )}
+      href="#selector-servicios"
+      data-pedir-servicio={id}
       aria-label={`Pedir este servicio: ${servicio.nombre}`}
     >
       Pedir este <span aria-hidden="true">→</span>
@@ -126,10 +123,11 @@ const { servicio, numero } = Astro.props;
     overflow-wrap: anywhere;
   }
   .precio {
-    font: 1.7rem var(--font-titulo);
+    font: clamp(1.15rem, 5vw, 1.7rem) var(--font-titulo);
     color: var(--color-acento);
     margin: 0;
-    flex-shrink: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
     max-width: 100%;
   }
   .descripcion {
