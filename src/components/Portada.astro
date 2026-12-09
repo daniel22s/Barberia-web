@@ -119,6 +119,7 @@ const poster = video
     "[data-video-presentacion]",
   );
   if (video) {
+    video.dataset.respaldo = "true";
     const sonido = document.querySelector<HTMLButtonElement>(
       "[data-sonido-portada]",
     );
@@ -139,18 +140,35 @@ const poster = video
       actualizarSonido();
       sonido.hidden = false;
     }
+    // La imagen permanece visible si el video tarda, se bloquea o falla.
+    const mostrarVideo = () => {
+      video.dataset.listo = "true";
+    };
+    video.addEventListener("loadeddata", mostrarVideo);
+    video.addEventListener("playing", mostrarVideo);
+    video.addEventListener("error", () => {
+      delete video.dataset.listo;
+    });
+    video.addEventListener("emptied", () => {
+      delete video.dataset.listo;
+    });
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) mostrarVideo();
+
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     let iniciado = false;
+    let pausadoFuera = false;
 
     function actualizar() {
       if (!visible || reducir.matches) {
+        if (!video!.paused) pausadoFuera = true;
         video!.pause();
-      } else if (!iniciado) {
+      } else if (!iniciado || pausadoFuera) {
         void video!
           .play()
           .then(() => {
             iniciado = true;
+            pausadoFuera = false;
           })
           .catch(() => {
             // Si el navegador bloquea el inicio automático, quedan los controles.
@@ -247,6 +265,12 @@ const poster = video
     position: absolute;
     inset: 0;
     height: 100%;
+  }
+  .medio video[data-respaldo] {
+    opacity: 0;
+  }
+  .medio video[data-listo="true"] {
+    opacity: 1;
   }
   .video-origen {
     display: inline-flex;
